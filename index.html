@@ -14,70 +14,137 @@
 <link rel="preload" as="image" href="poster.jpg">
 <style>
 *{box-sizing:border-box;margin:0}
-html,body{height:100%;background:#0b0d0c;overflow:hidden;-webkit-text-size-adjust:100%}
+html,body{height:100%;background:#0b0d0c;overflow:hidden;-webkit-text-size-adjust:100%;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
 video,#cover{position:fixed;inset:0;width:100%;height:100%}
 video{object-fit:contain;background:#000}
-#cover{border:0;padding:0;cursor:pointer;color:#fff;font:600 21px/1.3 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-tap-highlight-color:transparent;touch-action:manipulation;
-  background:url("data:image/jpeg;base64,/9j/4AAQSkZJRgABAgAAAQABAAD//gAQTGF2YzYwLjMxLjEwMgD/2wBDAAgMDA4MDhAQEBAQEBMSExQUFBMTExMUFBQVFRUZGRkVFRUUFBUVGBgZGRscGxoaGRocHB4eHiQkIiIqKiszMz7/xABxAAEAAwEBAAAAAAAAAAAAAAAGBQcEAQMBAQEBAQAAAAAAAAAAAAAAAAMBAAIQAAIBAwIEBQMFAQAAAAAAAAIBAxEhEgAEIjFBgXEzE2FRsTKzwbI1BYJyEQADAAMBAAAAAAAAAAAAAAAAARExAhJx/8AAEQgAGAAgAwEiAAIRAAMRAP/aAAwDAQACEQMRAD8AOSTbzdUiKNgHMk+ba5dVb51JwHEJ5RMYpBxGsRY3v1V6976Y7zawRtijedcRxjFMula3VPBX1Rm3kOOZDfikBNPrxpq2j11tSfPgnULVkh3G8E86llV5IXlbrVfHOtHrOtv/AGMIgwlgmyVheXqd0k3r3SIXwk7p1xsqe7trbDupw4xkGoWRcDJd7PtXRZykU4M+5JFxsVzb4PrSq1Xs+19WM9+I0T3EbFMm3iixbb6ZO9L0S0/Xly+H66Mj/Bf7j/JrtOMjF8WUTqBpVs6saUdOjVKU9tSa28aEshGQjqJEwF+DA0QjTtWuoN/aXb9o6Rx+QP8A1rIx/9k=") 36% 30%/cover #0b0d0c}
+#cover{border:0;padding:0;cursor:pointer;color:#fff;font:600 21px/1.3 inherit;-webkit-tap-highlight-color:transparent;touch-action:manipulation;background:#0b0d0c}
 #cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:36% 30%}
 #cover::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,0) 35%,rgba(0,0,0,.72))}
 #go{position:absolute;z-index:1;left:0;right:0;bottom:calc(11vh + env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;gap:16px;text-shadow:0 1px 8px rgba(0,0,0,.6)}
 #go svg{width:104px;height:104px;filter:drop-shadow(0 6px 22px rgba(0,0,0,.45))}
 #cover:active svg{transform:scale(.94)}
-#cover:focus-visible svg{outline:4px solid #7cc0ff;outline-offset:5px;border-radius:50%}
-#cover[hidden]{display:none}
-@media (max-height:480px){#go{bottom:7vh;gap:10px}#go svg{width:84px;height:84px}}
+[hidden]{display:none!important}
+#prank{position:fixed;inset:0;z-index:2;display:flex;align-items:center;justify-content:center;background:rgba(6,8,10,.93);color:#fff;text-align:center;
+  padding:24px calc(24px + env(safe-area-inset-right)) calc(24px + env(safe-area-inset-bottom)) calc(24px + env(safe-area-inset-left))}
+.card{width:100%;max-width:430px;background:#14181c;border:1px solid #273039;border-radius:20px;padding:26px 22px;box-shadow:0 24px 60px rgba(0,0,0,.5)}
+.emoji{font-size:46px;line-height:1;margin-bottom:12px}
+.card h1{font-size:22px;line-height:1.25;margin-bottom:8px}
+.card p{font-size:15px;line-height:1.45;color:#aeb8c2;margin-bottom:20px}
+.btn{display:block;width:100%;border:0;border-radius:13px;padding:16px;font:600 17px inherit;cursor:pointer;color:#fff;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.btn+.btn{margin-top:10px}
+.send{background:#1e88e5}
+.danger{background:#e5322d}
+.ghost{background:transparent;color:#8d99a4}
+.sub{margin-top:16px}
+.sub a{color:#6b7680;font-size:13px;text-decoration:none}
+.bar{height:12px;border-radius:7px;background:#263039;overflow:hidden;margin:4px 0 14px}
+.bar>i{display:block;height:100%;width:0;background:#1e88e5;transition:width .2s linear}
+.count{font-variant-numeric:tabular-nums;font-size:14px;color:#aeb8c2;min-height:1.2em}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
-<video id="v" src="video.mp4" preload="auto"></video>
+<video id="v" src="video.mp4" preload="auto" playsinline></video>
+
 <button id="cover" type="button">
   <img src="poster.jpg" alt="" decoding="async">
   <span id="go">
-    <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="50" fill="#fff"/><path d="M39 28.5v43a2 2 0 0 0 3.1 1.7l32-21.5a2 2 0 0 0 0-3.4l-32-21.5A2 2 0 0 0 39 28.500z" fill="#10203c"/></svg>
+    <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="50" fill="#fff"/><path d="M39 28.5v43a2 2 0 0 0 3.1 1.7l32-21.5a2 2 0 0 0 0-3.4l-32-21.5A2 2 0 0 0 39 28.5z" fill="#10203c"/></svg>
     <span id="label">Tap to play</span>
   </span>
 </button>
+
+<div id="prank" hidden>
+  <div class="card" id="c1" hidden>
+    <div class="emoji">&#128242;</div>
+    <h1>Click here to send this video to everyone on your contact list</h1>
+    <p>Spread the good news!</p>
+    <button class="btn send" id="sendBtn" type="button">Send to all contacts</button>
+    <div class="sub"><a href="#" id="replay1">&#8635; Watch it again</a></div>
+  </div>
+
+  <div class="card" id="c2" hidden>
+    <div class="emoji">&#9888;&#65039;</div>
+    <h1>Are you sure?</h1>
+    <p>This can&rsquo;t be undone.</p>
+    <button class="btn danger" id="yesBtn" type="button">Yes, send to everyone</button>
+    <button class="btn ghost" id="cancelBtn" type="button">Cancel</button>
+  </div>
+
+  <div class="card" id="c3" hidden>
+    <div class="emoji">&#128228;</div>
+    <h1>Sending&hellip;</h1>
+    <div class="bar"><i id="fill"></i></div>
+    <div class="count" id="count">Starting&hellip;</div>
+  </div>
+
+  <div class="card" id="c4" hidden>
+    <div class="emoji">&#128514;</div>
+    <h1>GOTCHA!</h1>
+    <p>Just kidding &mdash; nothing was sent and nobody was contacted. Congrats again, Anthony! &#127881;</p>
+    <button class="btn send" id="replay2" type="button">&#8635; Watch it again</button>
+  </div>
+</div>
+
 <script>
 {
-  const v = document.getElementById('v');
-  const cover = document.getElementById('cover');
-  const label = document.getElementById('label');
-  let slow = 0;
+  const v=document.getElementById('v');
+  const cover=document.getElementById('cover');
+  const label=document.getElementById('label');
+  const prank=document.getElementById('prank');
+  const cards={1:g('c1'),2:g('c2'),3:g('c3'),4:g('c4')};
+  function g(id){return document.getElementById(id);}
+  let slow=0, timer=0;
 
-  // One tap: sound on, full screen. iPhones go full screen by themselves when the video starts.
-  cover.addEventListener('click', () => {
-    v.muted = false;
-    v.controls = true;
-    const started = v.play();
-    const full = v.requestFullscreen || v.webkitRequestFullscreen;
-    if (full) { try { const r = full.call(v); if (r && r.catch) r.catch(() => {}); } catch (e) {} }
-    clearTimeout(slow);
-    slow = setTimeout(() => { label.textContent = 'Loading…'; }, 400);
-    if (started && started.catch) started.catch(() => show('Tap to play'));
-  });
-  v.addEventListener('playing', () => { clearTimeout(slow); cover.hidden = true; });
+  function play(){
+    clearInterval(timer);
+    v.muted=false; v.controls=true;
+    prank.hidden=true;
+    if(v.ended) v.currentTime=0;
+    const p=v.play();
+    const full=v.requestFullscreen||v.webkitRequestFullscreen;
+    if(full){try{const r=full.call(v); if(r&&r.catch) r.catch(function(){});}catch(e){}}
+    clearTimeout(slow); slow=setTimeout(function(){label.textContent='Loading\u2026';},400);
+    if(p&&p.catch) p.catch(function(){showCover('Tap to play');});
+  }
+  cover.addEventListener('click',play);
+  v.addEventListener('playing',function(){clearTimeout(slow); cover.hidden=true;});
 
-  function show(text) {
-    clearTimeout(slow);
-    label.textContent = text;
-    v.controls = false;
-    cover.hidden = false;
+  function showCover(t){clearTimeout(slow); label.textContent=t; v.controls=false; cover.hidden=false;}
+  function leaveFull(){try{
+    if(document.fullscreenElement) document.exitFullscreen();
+    else if(document.webkitFullscreenElement) document.webkitExitFullscreen();
+    else if(v.webkitDisplayingFullscreen) v.webkitExitFullscreen();
+  }catch(e){}}
+
+  function stage(n){
+    v.controls=false; cover.hidden=true; prank.hidden=false;
+    for(const k in cards) cards[k].hidden = (Number(k)!==n);
   }
 
-  function leaveFull() {
-    try {
-      if (document.fullscreenElement) document.exitFullscreen();
-      else if (document.webkitFullscreenElement) document.webkitExitFullscreen();
-      else if (v.webkitDisplayingFullscreen) v.webkitExitFullscreen();
-    } catch (e) {}
-  }
+  v.addEventListener('ended',function(){leaveFull(); clearTimeout(slow); stage(1);});
+  v.addEventListener('webkitendfullscreen',function(){ if(!v.ended && v.currentTime>0) showCover('Tap to keep watching'); });
 
-  v.addEventListener('ended', () => { leaveFull(); show('Play again'); });
-  // Closing the full-screen player on an iPhone pauses the video, so offer to carry on.
-  v.addEventListener('webkitendfullscreen', () => {
-    if (!v.ended) show(v.currentTime > 0 ? 'Tap to keep watching' : 'Tap to play');
-  });
+  g('sendBtn').addEventListener('click',function(){stage(2);});
+  g('cancelBtn').addEventListener('click',function(){stage(1);});
+  g('yesBtn').addEventListener('click',fakeSend);
+  g('replay1').addEventListener('click',function(e){e.preventDefault(); play();});
+  g('replay2').addEventListener('click',play);
+
+  // Pure gag: no contacts are read and nothing is sent. Just an animated bar, then the punchline.
+  function fakeSend(){
+    stage(3);
+    const fill=g('fill'), count=g('count'), total=247;
+    let i=0;
+    clearInterval(timer);
+    timer=setInterval(function(){
+      i+=Math.max(1,Math.round(total/26));
+      if(i>=total) i=total;
+      fill.style.width=(i/total*100)+'%';
+      count.textContent='Sending to contact '+i+' of '+total+'\u2026';
+      if(i>=total){clearInterval(timer); count.textContent='Finishing up\u2026'; setTimeout(function(){stage(4);},700);}
+    },120);
+  }
 }
 </script>
 </body>
