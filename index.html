@@ -17,7 +17,7 @@
 html,body{height:100%;background:#0b0d0c;overflow:hidden;-webkit-text-size-adjust:100%;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
 video,#cover{position:fixed;inset:0;width:100%;height:100%}
 video{object-fit:contain;background:#000}
-#cover{border:0;padding:0;cursor:pointer;color:#fff;font:600 21px/1.3 inherit;-webkit-tap-highlight-color:transparent;touch-action:manipulation;background:#0b0d0c}
+#cover{border:0;padding:0;cursor:pointer;color:#fff;font-family:inherit;font-size:21px;font-weight:600;line-height:1.3;-webkit-tap-highlight-color:transparent;touch-action:manipulation;background:#0b0d0c}
 #cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:36% 30%}
 #cover::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,0) 35%,rgba(0,0,0,.72))}
 #go{position:absolute;z-index:1;left:0;right:0;bottom:calc(11vh + env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;gap:16px;text-shadow:0 1px 8px rgba(0,0,0,.6)}
@@ -33,7 +33,7 @@ video{object-fit:contain;background:#000}
 .boop{font-size:13px;font-weight:800;letter-spacing:1px;color:#4aa3f0;margin:-2px 0 16px}
 .card .note{margin-bottom:6px}
 .card .sig{color:#cdd5dd;font-style:italic;margin-bottom:20px}
-.btn{display:block;width:100%;border:0;border-radius:13px;padding:16px;font:600 17px inherit;cursor:pointer;color:#fff;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.btn{display:block;width:100%;border:0;border-radius:13px;padding:16px;font-family:inherit;font-size:17px;font-weight:600;line-height:1.2;cursor:pointer;color:#fff;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .btn+.btn{margin-top:10px}
 .send{background:#1e88e5}
 .danger{background:#e5322d}
@@ -47,7 +47,7 @@ video{object-fit:contain;background:#000}
 </style>
 </head>
 <body>
-<video id="v" src="video.mp4" preload="auto" playsinline></video>
+<video id="v" src="video.mp4?v=3" preload="auto"></video>
 
 <button id="cover" type="button">
   <img src="poster.jpg" alt="" decoding="async">
